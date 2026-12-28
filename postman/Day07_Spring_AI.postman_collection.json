@@ -1,0 +1,13 @@
+{
+ "info": {"name": "Day 7 - Spring AI Copilot", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "item": [
+  {"name": "1 Chat", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/chat?message=How do I track my order?", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["chat"], "query": [{"key": "message", "value": "How do I track my order?"}]}}},
+  {"name": "2 Reply (prompt template)", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/reply?message=I was charged twice and I am angry&tone=calm and warm", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["reply"], "query": [{"key": "message", "value": "I was charged twice and I am angry"}, {"key": "tone", "value": "calm and warm"}]}}},
+  {"name": "3 Triage (structured output)", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/triage?ticket=Someone logged into my account from another country", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["triage"], "query": [{"key": "ticket", "value": "Someone logged into my account from another country"}]}}},
+  {"name": "4 Embed", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/embed?text=my parcel never came", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["embed"], "query": [{"key": "text", "value": "my parcel never came"}]}}},
+  {"name": "5 Similar (vector store)", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/similar?query=my parcel never came&k=3", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["similar"], "query": [{"key": "query", "value": "my parcel never came"}, {"key": "k", "value": "3"}]}}},
+  {"name": "6 RAG", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/rag?question=I was charged twice. When do I get my money back?", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["rag"], "query": [{"key": "question", "value": "I was charged twice. When do I get my money back?"}]}}},
+  {"name": "7 RAG - unanswerable", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/rag?question=Do you offer gift wrapping?", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["rag"], "query": [{"key": "question", "value": "Do you offer gift wrapping?"}]}}},
+  {"name": "8 Library prompt", "request": {"method": "GET", "url": {"raw": "http://localhost:8080/library/faq_answer_v1?input=Can I get a refund in cash at your office?", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["library", "faq_answer_v1"], "query": [{"key": "input", "value": "Can I get a refund in cash at your office?"}]}}}
+ ]
+}

@@ -1,0 +1,6 @@
+ticket_id,customer,subject,status,priority,last_update
+TKT-501,Priya Sharma,Charged twice for ORD-1001,in_progress,high,Refund raised with the bank on 2026-12-15
+TKT-502,Rahul Mehta,Change delivery address,resolved,low,Address updated on 2026-12-14
+TKT-503,Anita Rao,Order ORD-1003 is late,open,medium,Waiting for courier update
+TKT-504,Sana Khan,Refund for returned air fryer,in_progress,medium,Quality check passed on 2026-12-12; refund in 48 hours
+TKT-505,Kiran Patel,App crashes on checkout,open,medium,Engineering team investigating

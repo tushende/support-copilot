@@ -1,0 +1,8 @@
+[
+ {"order_id": "ORD-2001", "customer": "Neha Joshi", "item": "Kettle", "amount_inr": "1299", "status": "shipped", "expected_delivery": "2026-12-20", "courier": "Ekart"},
+ {"order_id": "2002", "customer": "Ravi", "item": "Iron", "amount_inr": 999, "status": "shipped"},
+ {"order_id": "ORD-2003", "customer": "Asha Menon", "item": "Fan", "amount_inr": -50, "status": "delivered"},
+ {"order_id": "ORD-2004", "customer": "Dev Kapoor", "item": "Toaster", "amount_inr": 1499, "status": "lost"},
+ {"order_id": "ORD-2005", "customer": "Lina D'Souza", "item": "Heater", "amount_inr": "two thousand", "status": "processing", "expected_delivery": "next week"},
+ {"order_id": "ORD-2006", "customer": "J", "item": "Mug", "amount_inr": 249, "status": "processing"}
+]

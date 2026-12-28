@@ -1,0 +1,9 @@
+order_id,customer,item,amount_inr,status,expected_delivery,courier
+ORD-1001,Priya Sharma,Bluetooth speaker,2499,delivered,2026-12-10,BlueDart
+ORD-1002,Rahul Mehta,Running shoes,3999,shipped,2026-12-19,Delhivery
+ORD-1003,Anita Rao,Mixer grinder,2300,delayed,2026-12-21,Ekart
+ORD-1004,Vikram Singh,Laptop bag,1299,processing,2026-12-22,BlueDart
+ORD-1005,Meera Iyer,Smart watch,7499,cancelled,,
+ORD-1006,Arjun Nair,Phone cover,399,out_for_delivery,2026-12-17,Delhivery
+ORD-1007,Sana Khan,Air fryer,5999,returned,2026-12-05,Ekart
+ORD-1008,Kiran Patel,Desk lamp,899,shipped,2026-12-20,XpressBees

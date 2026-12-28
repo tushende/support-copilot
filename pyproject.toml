@@ -1,0 +1,52 @@
+# Day 9: one file that describes the project and configures its quality tools.
+[project]
+name = "support-copilot"
+version = "0.11.0"
+description = "Capstone project of the Agentic AI Engineering Programme"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv", "google-genai", "numpy", "tiktoken", "pydantic", "chromadb", "httpx",
+    "typer", "sqlalchemy", "alembic", "psycopg[binary]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy", "pre-commit"]
+
+# ---------- ruff: linter (finds bugs and bad style) and formatter ----------
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["spring-copilot", "generated", ".backup", "vectordb", "outputs", "prompts", "migrations/versions"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes (real bugs), I import order, B bugbear (likely bugs), UP modern Python
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = [
+    "E501",   # long lines are allowed
+    "E402",   # scripts set sys.path before importing our package
+    "B905",   # zip() without strict= is fine in our scripts
+    "UP046", "UP047",   # Day 10: we write generics with TypeVar, the style most tutorials use
+]
+
+[tool.ruff.lint.per-file-ignores]
+"drills/*" = ["F401"]   # the drill templates import modules you will need in your solution
+
+[tool.ruff.lint.isort]
+known-first-party = ["copilot", "drills"]
+
+# ---------- mypy: type checker for our package ----------
+[tool.mypy]
+python_version = "3.12"
+files = ["src/copilot"]
+ignore_missing_imports = true   # some libraries ship without type information
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["copilot.models"]
+disallow_untyped_defs = true    # models.py must be fully typed (Lab 4)
+
+# ---------- pytest ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

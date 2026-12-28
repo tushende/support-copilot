@@ -1,0 +1,7 @@
+[
+ {"ticket_id": "TKT-610", "priority": "low", "status": "open"},
+ {"ticket_id": "TKT-604", "priority": "high", "status": "open"},
+ {"ticket_id": "TKT-611", "priority": "high", "status": "resolved"},
+ {"ticket_id": "TKT-602", "priority": "high", "status": "in_progress"},
+ {"ticket_id": "TKT-607", "priority": "medium", "status": "open"}
+]

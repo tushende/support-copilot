@@ -1,0 +1,146 @@
+{
+ "info": {
+  "name": "Day 8 - Spring AI Agent (tool calling)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "1 One tool: order status",
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "http://localhost:8080/agent?question=Where is my order ORD-1002?",
+     "protocol": "http",
+     "host": [
+      "localhost"
+     ],
+     "port": "8080",
+     "path": [
+      "agent"
+     ],
+     "query": [
+      {
+       "key": "question",
+       "value": "Where is my order ORD-1002?"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "2 Two tools: order + ticket",
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "http://localhost:8080/agent?question=My order ORD-1003 is late. Is there a ticket about it, and when will it arrive?",
+     "protocol": "http",
+     "host": [
+      "localhost"
+     ],
+     "port": "8080",
+     "path": [
+      "agent"
+     ],
+     "query": [
+      {
+       "key": "question",
+       "value": "My order ORD-1003 is late. Is there a ticket about it, and when will it arrive?"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "3 Tool + help centre",
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "http://localhost:8080/agent?question=Order ORD-1007 was returned. How long does the refund take?",
+     "protocol": "http",
+     "host": [
+      "localhost"
+     ],
+     "port": "8080",
+     "path": [
+      "agent"
+     ],
+     "query": [
+      {
+       "key": "question",
+       "value": "Order ORD-1007 was returned. How long does the refund take?"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "4 Not found",
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "http://localhost:8080/agent?question=Where is order ORD-9999?",
+     "protocol": "http",
+     "host": [
+      "localhost"
+     ],
+     "port": "8080",
+     "path": [
+      "agent"
+     ],
+     "query": [
+      {
+       "key": "question",
+       "value": "Where is order ORD-9999?"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "5 No id given",
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "http://localhost:8080/agent?question=Where is my order?",
+     "protocol": "http",
+     "host": [
+      "localhost"
+     ],
+     "port": "8080",
+     "path": [
+      "agent"
+     ],
+     "query": [
+      {
+       "key": "question",
+       "value": "Where is my order?"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "6 Off topic: no tool",
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "http://localhost:8080/agent?question=Hi, what is the capital of France?",
+     "protocol": "http",
+     "host": [
+      "localhost"
+     ],
+     "port": "8080",
+     "path": [
+      "agent"
+     ],
+     "query": [
+      {
+       "key": "question",
+       "value": "Hi, what is the capital of France?"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

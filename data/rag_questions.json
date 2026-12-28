@@ -1,0 +1,17 @@
+[
+ {"q": "I was charged twice. How long until I get the extra money back?", "expected_source": "refund_policy.md", "key_fact": "in full within 5 business days"},
+ {"q": "Can I get a refund on my monthly plan after 10 days?", "expected_source": "refund_policy.md", "key_fact": "no: monthly plans only within 7 days"},
+ {"q": "How long is a password reset link valid?", "expected_source": "password_reset.md", "key_fact": "30 minutes"},
+ {"q": "My account got locked after wrong passwords. When can I try again?", "expected_source": "password_reset.md", "key_fact": "after 15 minutes (locked after 5 failed attempts)"},
+ {"q": "How quickly do you reply to a high priority ticket?", "expected_source": "sla.md", "key_fact": "first response within 1 hour"},
+ {"q": "Someone hacked my account. Who handles that?", "expected_source": "escalation.md", "key_fact": "escalated immediately to the Security team"},
+ {"q": "My UPI payment failed but the money left my bank. What happens now?", "expected_source": "payments.md", "key_fact": "reversed automatically in 3 to 5 business days; share UTR after 5 days"},
+ {"q": "Can I add my GST number after the invoice is made?", "expected_source": "payments.md", "key_fact": "no: GSTIN only at checkout"},
+ {"q": "How many days do I have to return a shirt?", "expected_source": "returns_exchanges.md", "key_fact": "10 days of delivery"},
+ {"q": "Tracking says delivered but I have nothing. What should I do?", "expected_source": "delivery_areas.md", "key_fact": "check neighbours and security; after 24 hours a courier investigation (up to 5 business days)"},
+ {"q": "How long do reward points last?", "expected_source": "loyalty_rewards.md", "key_fact": "12 months after they are earned"},
+ {"q": "How long until my account deletion is done?", "expected_source": "data_privacy.md", "key_fact": "within 30 days"},
+ {"q": "Do you have a store in Pune where I can pick up my order?", "expected_source": null, "key_fact": "not in the help centre: should say I don't know"},
+ {"q": "What is the CEO's phone number?", "expected_source": null, "key_fact": "not in the help centre: should say I don't know"},
+ {"q": "Do you offer gift wrapping for birthday orders?", "expected_source": null, "key_fact": "not in the help centre: should say I don't know"}
+]

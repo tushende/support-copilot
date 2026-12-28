@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.backup/
+.pytest_cache/
+# Day 5: the vector database is rebuilt from data/ with scripts/build_index.py
+vectordb/
+
+# Day 7: Spring build output
+spring-copilot/target/
+.mypy_cache/
+.ruff_cache/
+
+# Day 10-11: results of the batch CLI and any local SQLite test database
+outputs/results.jsonl
+*.db

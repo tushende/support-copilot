@@ -1,0 +1,7 @@
+order_id,city,channel,amount_inr
+ORD-3001,Mumbai,app,1499
+ORD-3002,Pune,web,899
+ORD-3003,Mumbai,web,2350
+ORD-3004,Delhi,app,
+ORD-3005,Pune,app,"1,250"
+ORD-3006,Mumbai,app,499

@@ -1,0 +1,9 @@
+[
+ {"q": "Where is my order ORD-1002?", "expected_tools": ["get_order_status"]},
+ {"q": "What is the status of ticket TKT-501?", "expected_tools": ["get_ticket_status"]},
+ {"q": "My order ORD-1003 is late. Is there a ticket about it, and when will it arrive?", "expected_tools": ["get_order_status", "get_ticket_status"]},
+ {"q": "Order ORD-1007 was returned. How long does the refund take?", "expected_tools": ["get_order_status", "search_help_centre"]},
+ {"q": "Where is order ORD-9999?", "expected_tools": ["get_order_status"]},
+ {"q": "How many days do I have to return shoes?", "expected_tools": ["search_help_centre"]},
+ {"q": "Hi, what is the capital of France?", "expected_tools": []}
+]

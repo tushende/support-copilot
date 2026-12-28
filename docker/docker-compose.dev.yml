@@ -1,0 +1,23 @@
+# Day 11 (Route A): PostgreSQL 16 with the pgvector extension (we need pgvector on Day 12).
+# Start:   docker compose -f docker/docker-compose.dev.yml up -d
+# Stop:    docker compose -f docker/docker-compose.dev.yml down        (your data is kept)
+# Wipe:    docker compose -f docker/docker-compose.dev.yml down -v     (deletes all data)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: copilot-db
+    environment:
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: copilot        # a training-only password; never use this in a real system
+      POSTGRES_DB: copilot
+    ports:
+      - "5432:5432"                     # change to "5433:5432" if 5432 is busy, and use :5433 in DATABASE_URL
+    volumes:
+      - dbdata:/var/lib/postgresql/data # the data survives a restart of the container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot -d copilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  dbdata:

@@ -1,0 +1,32 @@
+# Day 9: checks that run automatically on every `git commit`.
+# Install once (with .venv on):   pre-commit install
+# Run on all files by hand:       pre-commit run --all-files
+# These are "local" hooks: they use the ruff and mypy already installed in your .venv,
+# so nothing extra is downloaded. Commit from the VS Code terminal with (.venv) switched on.
+# Folders never checked: the Java project, AI-generated code, old backups, outputs and the messy demo file.
+# Day 11: migrations/versions is written by Alembic, so it is not checked either.
+exclude: ^(spring-copilot|generated|\.backup|vectordb|outputs|prompts|migrations/versions)/
+repos:
+  - repo: local
+    hooks:
+      - id: no-secrets
+        name: block .env files and API keys
+        entry: python scripts/check_secrets.py
+        language: system
+        types: [text]
+      - id: ruff-check
+        name: ruff check (lint, auto-fix)
+        entry: ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy (src/copilot)
+        entry: mypy
+        language: system
+        pass_filenames: false
+        types: [python]
