@@ -14,7 +14,6 @@ from . import config
 _client = None
 _client_lock = threading.Lock()  # Day 10: many threads may ask for the client at the same moment
 
-
 @dataclass
 class LLMResult:
     text: str
@@ -23,7 +22,6 @@ class LLMResult:
     thinking_tokens: int
     model: str
     latency_s: float
-
 
 def client():
     global _client
@@ -34,14 +32,12 @@ def client():
             if not config.GEMINI_API_KEY or config.GEMINI_API_KEY.startswith("paste-"):
                 raise SystemExit("GEMINI_API_KEY is missing. Put your key in the .env file.")
             from google import genai
-
             _client = genai.Client(api_key=config.GEMINI_API_KEY)
     return _client
 
-
 def _config(system, temperature, json_mode, thinking, max_tokens, schema=None):
     from google.genai import types
-
+    
     kw = {}
     if system:
         kw["system_instruction"] = system
@@ -56,7 +52,6 @@ def _config(system, temperature, json_mode, thinking, max_tokens, schema=None):
     if max_tokens:
         kw["max_output_tokens"] = max_tokens
     return types.GenerateContentConfig(**kw)
-
 
 def chat(
     prompt: str,
