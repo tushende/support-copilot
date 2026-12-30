@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from copilot.db import crud
 from copilot.db.base import Base
-from copilot.db.models import Ticket, TicketEvent
+from copilot.db.models import RELATIONAL_TABLES, Ticket, TicketEvent
 
 
 @pytest.fixture
@@ -22,7 +22,7 @@ def s():
     def _fk_on(dbapi_conn, _):
         dbapi_conn.execute("PRAGMA foreign_keys=ON")  # SQLite checks foreign keys only when asked
 
-    Base.metadata.create_all(engine)
+    Base.metadata.create_all(engine, tables=RELATIONAL_TABLES)  # SQLite has no vector type: skip kb_chunks
     with Session(engine, expire_on_commit=False) as session:
         yield session
 

@@ -16,3 +16,7 @@ typer
 sqlalchemy
 alembic
 psycopg[binary]
+# Day 12 and 13
+pgvector
+fastapi
+uvicorn[standard]

@@ -11,4 +11,4 @@ def count_by(rows: list[dict[str, str]], key: str) -> dict[str, int]:
     Example: count_by(rows, "city") -> {"Mumbai": 3, "Pune": 2, "Delhi": 1}
     Hint: a dict, or collections.Counter; return a normal dict.
     """
-    raise NotImplementedError("Write your solution here")
+    return dict(Counter(row[key] for row in rows))

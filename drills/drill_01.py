@@ -13,4 +13,5 @@ def read_csv_rows(path: str | Path) -> list[dict[str, str]]:
              -> {"order_id": "ORD-3001", "city": "Mumbai", "channel": "app", "amount_inr": "1499"}
     Hint: csv.DictReader, and open the file with newline="" and encoding="utf-8".
     """
-    raise NotImplementedError("Write your solution here")
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))

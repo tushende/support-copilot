@@ -35,6 +35,9 @@ for pkg in (
     "sqlalchemy",
     "alembic",
     "psycopg",
+    "pgvector",
+    "fastapi",
+    "uvicorn",
 ):
     try:
         importlib.import_module(pkg)
@@ -109,7 +112,20 @@ try:
 
     with psycopg.connect(plain_url(), connect_timeout=3) as conn:
         v = conn.execute("SHOW server_version").fetchone()
+        vec = conn.execute(
+            "SELECT default_version, installed_version FROM pg_available_extensions WHERE name = 'vector'"
+        ).fetchone()
     print(f"[ -- ] PostgreSQL reachable at {where(plain_url())} (version {v[0].split()[0] if v else '?'})")
+    # Day 12: how vectors are stored. Information only: scripts/check_pgvector.py tells you more.
+    from copilot import config as _cfg
+
+    if not _cfg.USE_PGVECTOR:
+        print("[ -- ] VECTOR_BACKEND=array: vectors in a plain real[] column, nothing to install")
+    elif vec is None:
+        print("[ -- ] VECTOR_BACKEND=pgvector but pgvector is not on this server -> python scripts/check_pgvector.py")
+    else:
+        state = "enabled" if vec[1] else "installed, not enabled yet (Lab 1 does it)"
+        print(f"[ -- ] VECTOR_BACKEND=pgvector: pgvector {vec[0]} {state}")
 except Exception as e:  # noqa: BLE001
     first = str(e).strip().splitlines()[0] if str(e).strip() else type(e).__name__
     print(f"[ -- ] PostgreSQL not reachable yet ({first[:70]}) - fine before Day 11 Lab 3")

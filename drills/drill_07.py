@@ -14,4 +14,10 @@ def extract_json(text: str) -> dict[str, Any]:
     If there is no valid JSON object, raise ValueError("no JSON object found").
     Hint: find the first "{" and the last "}" with str.find and str.rfind, then json.loads.
     """
-    raise NotImplementedError("Write your solution here")
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end > start:
+        try:
+            return json.loads(text[start : end + 1])
+        except json.JSONDecodeError:
+            pass
+    raise ValueError("no JSON object found")

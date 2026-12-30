@@ -17,4 +17,13 @@ def validate_orders(rows: list[dict[str, Any]]) -> tuple[list[Order], list[str]]
     Example: validate_orders(load_json_file("data/bad_orders.json")) -> 1 valid order and 5 messages
     Hint: try / except ValidationError; e.errors()[0] has "loc" and "msg".
     """
-    raise NotImplementedError("Write your solution here")
+    good: list[Order] = []
+    errors: list[str] = []
+    for number, row in enumerate(rows, start=1):
+        try:
+            good.append(Order.model_validate(row))
+        except ValidationError as e:
+            first = e.errors()[0]
+            field = ".".join(str(part) for part in first["loc"])
+            errors.append(f"row {number}: {field}: {first['msg']}")
+    return good, errors

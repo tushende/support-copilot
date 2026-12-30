@@ -10,8 +10,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from .models import CATEGORIES, PRIORITIES, TICKET_STATUSES, Customer, Order, Ticket, TicketEvent, now
@@ -108,6 +109,26 @@ def get_ticket(s: Session, ticket_no: str) -> Ticket | None:
     return s.scalars(select(Ticket).where(Ticket.ticket_no == ticket_no.strip().upper())).first()
 
 
+def _ticket_filters(
+    status: str | None = None,
+    priority: str | None = None,
+    customer_id: int | None = None,
+    q: str | None = None,
+) -> list[Any]:
+    """The WHERE conditions shared by list_tickets and count_tickets (Day 13: q = text search)."""
+    conds: list[Any] = []
+    if status:
+        conds.append(Ticket.status == status)
+    if priority:
+        conds.append(Ticket.priority == priority)
+    if customer_id:
+        conds.append(Ticket.customer_id == customer_id)
+    if q:
+        pattern = f"%{q.strip()}%"
+        conds.append(or_(Ticket.subject.ilike(pattern), Ticket.body.ilike(pattern)))  # ILIKE: ignores case
+    return conds
+
+
 def list_tickets(
     s: Session,
     status: str | None = None,
@@ -115,16 +136,24 @@ def list_tickets(
     customer_id: int | None = None,
     limit: int = 50,
     offset: int = 0,
+    q: str | None = None,
 ) -> list[Ticket]:
     """Newest first. Every filter is optional; limit and offset give you pages of results."""
-    q = select(Ticket).order_by(Ticket.created_at.desc(), Ticket.id.desc())
-    if status:
-        q = q.where(Ticket.status == status)
-    if priority:
-        q = q.where(Ticket.priority == priority)
-    if customer_id:
-        q = q.where(Ticket.customer_id == customer_id)
-    return list(s.scalars(q.limit(limit).offset(offset)))
+    query = select(Ticket).where(*_ticket_filters(status, priority, customer_id, q))
+    query = query.order_by(Ticket.created_at.desc(), Ticket.id.desc())
+    return list(s.scalars(query.limit(limit).offset(offset)))
+
+
+def count_tickets(
+    s: Session,
+    status: str | None = None,
+    priority: str | None = None,
+    customer_id: int | None = None,
+    q: str | None = None,
+) -> int:
+    """How many tickets match the same filters (Day 13: the API sends it as the X-Total-Count header)."""
+    query = select(func.count(Ticket.id)).where(*_ticket_filters(status, priority, customer_id, q))
+    return s.scalar(query) or 0
 
 
 def update_status(s: Session, ticket_no: str, status: str) -> Ticket | None:

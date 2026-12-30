@@ -14,4 +14,10 @@ def load_json_file(path: str | Path) -> list[dict[str, Any]]:
 
     Hint: try / except FileNotFoundError and json.JSONDecodeError; "raise ValueError(...) from e".
     """
-    raise NotImplementedError("Write your solution here")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{Path(path).name} is not valid JSON: {e}") from e

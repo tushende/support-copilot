@@ -13,10 +13,14 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from typing import Any
 
-from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Numeric, String, Text
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import REAL, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, Numeric, String, Text
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from .. import config
 from .base import Base
 
 PLANS = ("basic", "plus", "premium")
@@ -24,6 +28,7 @@ ORDER_STATUSES = ("processing", "shipped", "out_for_delivery", "delivered", "del
 TICKET_STATUSES = ("open", "in_progress", "resolved")
 CATEGORIES = ("billing", "shipping", "technical", "account", "other")
 PRIORITIES = ("low", "medium", "high")
+ROLES = ("customer", "agent")  # Day 12: who may read a knowledge-base chunk (customer < agent)
 
 
 def now() -> datetime:
@@ -83,9 +88,8 @@ class Ticket(Base):
         CheckConstraint(one_of("status", TICKET_STATUSES), name="status"),
         CheckConstraint(one_of("category", CATEGORIES), name="category"),
         CheckConstraint(one_of("priority", PRIORITIES), name="priority"),
-        # Practice (after the EXPLAIN experiment): uncomment the next line, add Index to the sqlalchemy import,
-        # then:  alembic revision --autogenerate -m "add ticket index"   and   alembic upgrade head
-        # Index("ix_tickets_status_prio_created", "status", "priority", "created_at"),
+        # Day 11 practice: the index from the EXPLAIN experiment (two '=' columns first, the range column last)
+        Index("ix_tickets_status_prio_created", "status", "priority", "created_at"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -123,3 +127,47 @@ class TicketEvent(Base):
 
     def __repr__(self) -> str:
         return f"TicketEvent({self.event!r})"
+
+
+class KbChunk(Base):
+    """Day 12: one chunk of a knowledge-base document, with its embedding, in PostgreSQL.
+
+    content_hash   sha256 of (embedder name + text): the same text with the same embedder is never embedded twice
+    min_role       the lowest role allowed to read it: 'customer' (everyone) or 'agent' (support staff only)
+    meta           extra facts as JSON, e.g. {"embedder": "gemini-embedding-001/768"}
+    embedding      the EMBED_DIM numbers Gemini made for this text (length 1), stored as
+                   real[]          with VECTOR_BACKEND=array (default: any PostgreSQL, exact search), or
+                   vector(768)     with VECTOR_BACKEND=pgvector, plus an HNSW index (fast, approximate search)
+    """
+
+    __tablename__ = "kb_chunks"
+    __table_args__: tuple[Any, ...] = (CheckConstraint(one_of("min_role", ROLES), name="min_role"),)
+    if config.USE_PGVECTOR:  # the HNSW index exists only with pgvector
+        __table_args__ += (
+            Index(
+                "ix_kb_chunks_embedding_hnsw",
+                "embedding",
+                postgresql_using="hnsw",
+                postgresql_with={"m": 16, "ef_construction": 64},
+                postgresql_ops={"embedding": "vector_cosine_ops"},
+            ),
+        )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source: Mapped[str] = mapped_column(String(200), index=True)
+    chunk_index: Mapped[int] = mapped_column(Integer)
+    content: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    min_role: Mapped[str] = mapped_column(String(20), default="customer")
+    meta: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    embedding: Mapped[list[float]] = mapped_column(
+        Vector(config.EMBED_DIM) if config.USE_PGVECTOR else ARRAY(REAL, dimensions=1)
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+    def __repr__(self) -> str:
+        return f"KbChunk({self.source}#{self.chunk_index}, {self.min_role})"
+
+
+# Tests run on SQLite, which has no vector type: they create only these tables (see tests/test_crud.py)
+RELATIONAL_TABLES = [Customer.__table__, Order.__table__, Ticket.__table__, TicketEvent.__table__]

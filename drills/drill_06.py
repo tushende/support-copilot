@@ -11,4 +11,4 @@ def open_high_priority(tickets: list[dict[str, Any]]) -> list[str]:
     Example with data/drills/tickets.json -> ["TKT-602", "TKT-604"]
     Hint: one list comprehension, then sorted().
     """
-    raise NotImplementedError("Write your solution here")
+    return sorted(t["ticket_id"] for t in tickets if t["priority"] == "high" and t["status"] != "resolved")

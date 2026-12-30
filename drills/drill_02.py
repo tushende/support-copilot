@@ -10,4 +10,7 @@ def safe_float(value: object, default: float = 0.0) -> float:
               safe_float(None, -1.0) -> -1.0 ; safe_float("abc") -> 0.0
     Hint: try / except (ValueError, TypeError).
     """
-    raise NotImplementedError("Write your solution here")
+    try:
+        return float(str(value).replace(",", ""))
+    except ValueError:
+        return default
